@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Celestial Registry — Feng Shui Masters of Asia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink-950:#0b0d1f; --ink-900:#12142c; --ink-800:#1a1d3a; --ink-700:#242850;
+    --gold-400:#e8c46a; --gold-300:#f3daa0; --gold-600:#b3903f;
+    --parchment:#f3ecd8; --parchment-dim:#cdc4a8;
+    --line:rgba(232,196,106,0.18);
+    --shadow-glow: 0 0 40px rgba(232,196,106,0.08);
+    --amber-bg: rgba(232,196,106,0.08); --amber-line: rgba(232,196,106,0.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(122,47,60,0.25), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 85% 10%, rgba(63,107,92,0.18), transparent 60%),
+      var(--ink-950);
+    color:var(--parchment); font-family:'Jost', sans-serif; min-height:100vh; position:relative; overflow-x:hidden;
+  }
+  .stars{
+    position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0.55;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20px 30px, var(--parchment), transparent),
+      radial-gradient(1px 1px at 120px 80px, var(--gold-300), transparent),
+      radial-gradient(1.5px 1.5px at 220px 40px, var(--parchment), transparent),
+      radial-gradient(1px 1px at 320px 130px, var(--gold-300), transparent),
+      radial-gradient(1.5px 1.5px at 400px 20px, var(--parchment), transparent),
+      radial-gradient(1px 1px at 60px 180px, var(--parchment), transparent),
+      radial-gradient(1.5px 1.5px at 480px 160px, var(--gold-300), transparent);
+    background-repeat:repeat; background-size:520px 220px; animation:drift 90s linear infinite;
+  }
+  @keyframes drift{ from{background-position:0 0;} to{background-position:-1040px 440px;} }
+  .wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:0 28px 100px;}
+
+  /* ---------- DISCLAIMER BANNER ---------- */
+  .disclaimer{
+    margin:22px auto 0; max-width:900px; background:var(--amber-bg); border:1px solid var(--amber-line);
+    border-radius:12px; padding:14px 18px; font-size:12.5px; line-height:1.6; color:var(--parchment-dim);
+    display:flex; gap:10px; align-items:flex-start;
+  }
+  .disclaimer .glyph{ flex:none; font-size:16px; margin-top:1px; }
+  .disclaimer b{ color:var(--gold-300); }
+
+  /* ---------- HERO ---------- */
+  header.hero{ padding:44px 0 40px; text-align:center; border-bottom:1px solid var(--line); position:relative; }
+  .bagua{ width:150px; height:150px; margin:0 auto 22px; animation:spin 140s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .eyebrow{ font-family:'Cinzel', serif; letter-spacing:0.35em; font-size:11px; color:var(--gold-400); text-transform:uppercase; margin-bottom:14px; }
+  h1.title{ font-family:'Cinzel', serif; font-weight:700; font-size:clamp(32px, 5vw, 56px); margin:0 0 14px; color:var(--parchment); text-shadow:0 0 30px rgba(232,196,106,0.25); letter-spacing:0.02em; }
+  .subtitle{ font-family:'Cormorant Garamond', serif; font-style:italic; font-size:20px; color:var(--parchment-dim); max-width:620px; margin:0 auto; line-height:1.5; }
+
+  /* ---------- SEARCH ---------- */
+  .search-panel{
+    margin:-30px auto 0; max-width:900px; background:linear-gradient(180deg, var(--ink-800), var(--ink-900));
+    border:1px solid var(--line); border-radius:18px; padding:22px 24px; box-shadow:var(--shadow-glow), 0 20px 50px rgba(0,0,0,0.4);
+    position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:16px; align-items:center;
+  }
+  .search-input-group{ flex:1 1 320px; display:flex; align-items:center; gap:10px; background:rgba(0,0,0,0.25); border:1px solid var(--line); border-radius:10px; padding:12px 16px; }
+  .search-input-group svg{flex:none; opacity:0.7;}
+  .search-input-group input{ background:none; border:none; outline:none; width:100%; color:var(--parchment); font-family:'Jost',sans-serif; font-size:15px; }
+  .search-input-group input::placeholder{color:var(--parchment-dim); opacity:0.6;}
+  .region-tabs{ display:flex; gap:8px; flex-wrap:wrap; }
+  .region-tab{ font-family:'Cinzel', serif; font-size:12px; letter-spacing:0.08em; padding:11px 18px; border-radius:10px; cursor:pointer; border:1px solid var(--line); background:transparent; color:var(--parchment-dim); transition:all .25s ease; white-space:nowrap; }
+  .region-tab:hover{ color:var(--gold-300); border-color:var(--gold-600); }
+  .region-tab.active{ background:linear-gradient(135deg, var(--gold-400), var(--gold-600)); color:var(--ink-950); border-color:transparent; font-weight:600; }
+
+  /* ---------- COUNTRY SECTIONS ---------- */
+  .country-section{ margin-top:60px; }
+  .country-heading{ display:flex; align-items:center; gap:18px; margin-bottom:8px; }
+  .country-heading .rule{ flex:1; height:1px; background:linear-gradient(90deg, var(--line), transparent); }
+  .country-heading .rule.rev{ background:linear-gradient(90deg, transparent, var(--line)); }
+  .country-heading h2{ font-family:'Cinzel', serif; font-size:24px; letter-spacing:0.08em; margin:0; white-space:nowrap; color:var(--gold-300); }
+  .country-sub{ text-align:center; font-family:'Cormorant Garamond', serif; font-style:italic; color:var(--parchment-dim); font-size:15px; margin:0 0 26px; }
+
+  .grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); gap:22px; }
+
+  /* ---------- CARD ---------- */
+  .card{
+    background:linear-gradient(165deg, var(--ink-800) 0%, var(--ink-900) 100%);
+    border:1px solid var(--line); border-radius:16px; padding:26px 24px 22px; position:relative;
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+  .card::before{
+    content:""; position:absolute; inset:0; border-radius:16px; padding:1px;
+    background:linear-gradient(135deg, rgba(232,196,106,0.35), transparent 40%);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;
+  }
+  .card:hover{ transform:translateY(-4px); box-shadow:0 18px 40px rgba(0,0,0,0.45), var(--shadow-glow); border-color:var(--gold-600); }
+  .card-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+  .avatar{ width:54px; height:54px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center; font-family:'Cinzel', serif; font-weight:700; font-size:17px; color:var(--ink-950); background:linear-gradient(135deg, var(--gold-300), var(--gold-600)); }
+  .country-flag{ font-family:'Cinzel', serif; font-size:10px; letter-spacing:0.1em; color:var(--parchment-dim); border:1px solid var(--line); border-radius:20px; padding:5px 11px; text-transform:uppercase; white-space:nowrap; }
+  .card h3{ font-family:'Cinzel', serif; font-size:18px; margin:16px 0 1px; color:var(--parchment); line-height:1.3; }
+  .practice{ font-family:'Cormorant Garamond', serif; font-style:italic; color:var(--gold-300); font-size:14.5px; margin:0 0 10px; }
+  .specialty-row{ font-size:12px; color:var(--parchment-dim); margin-bottom:12px; letter-spacing:0.02em; }
+  .specialty-row b{ color:var(--parchment); font-weight:500; }
+  .bio{ font-size:13.5px; line-height:1.6; color:var(--parchment-dim); margin:0 0 14px; }
+
+  .price-note{
+    display:flex; align-items:center; gap:6px; font-family:'Cinzel', serif; font-size:11px; letter-spacing:0.03em;
+    color:var(--ink-950); background:var(--parchment); border-radius:6px; padding:6px 10px; margin-bottom:8px; width:fit-content;
+  }
+  .price-note.unverified{ background:transparent; color:var(--parchment-dim); border:1px dashed var(--line); }
+
+  .source-tag{ font-size:11px; color:var(--parchment-dim); margin-bottom:16px; }
+  .source-tag a{ color:var(--gold-300); text-decoration:none; border-bottom:1px dotted var(--gold-600); }
+  .source-tag a:hover{ color:var(--gold-400); }
+
+  .socials{ display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+  .socials a{ min-width:32px; height:32px; padding:0 10px; border-radius:8px; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--parchment-dim); text-decoration:none; transition:all .2s ease; font-size:12px; gap:6px; }
+  .socials a:hover{ color:var(--ink-950); background:var(--gold-400); border-color:var(--gold-400); }
+  .socials a.disabled{ opacity:0.35; pointer-events:none; }
+
+  .contact-line{ font-size:12.5px; color:var(--parchment-dim); margin:3px 0; display:flex; gap:7px; align-items:flex-start; }
+  .contact-line b{ color:var(--parchment); font-weight:500; word-break:break-word; }
+  .contact-line.unlisted{ font-style:italic; opacity:0.6; }
+
+  .book-btn{
+    width:100%; margin-top:16px; padding:12px 0; border-radius:10px; border:none; cursor:pointer;
+    font-family:'Cinzel', serif; font-size:12px; letter-spacing:0.09em; text-transform:uppercase;
+    background:linear-gradient(135deg, var(--gold-300), var(--gold-600)); color:var(--ink-950); font-weight:600;
+    transition:filter .2s ease, transform .2s ease;
+  }
+  .book-btn:hover{ filter:brightness(1.1); transform:translateY(-1px); }
+  .book-btn.dim{ background:transparent; border:1px solid var(--line); color:var(--parchment-dim); }
+
+  .empty-state{ text-align:center; padding:70px 20px; color:var(--parchment-dim); font-family:'Cormorant Garamond', serif; font-style:italic; font-size:19px; display:none; }
+
+  /* ---------- MODAL ---------- */
+  .modal-overlay{ position:fixed; inset:0; background:rgba(6,7,17,0.75); backdrop-filter:blur(3px); display:none; align-items:center; justify-content:center; z-index:50; padding:20px; }
+  .modal-overlay.open{ display:flex; }
+  .modal{ background:linear-gradient(165deg, var(--ink-800), var(--ink-900)); border:1px solid var(--gold-600); border-radius:18px; max-width:440px; width:100%; padding:32px 28px; text-align:left; box-shadow:0 30px 80px rgba(0,0,0,0.6); }
+  .modal .glyph{ font-size:30px; margin-bottom:10px; text-align:center; }
+  .modal h3{ font-family:'Cinzel', serif; font-size:19px; margin:0 0 6px; color:var(--gold-300); text-align:center; }
+  .modal .modal-practice{ text-align:center; font-family:'Cormorant Garamond', serif; font-style:italic; color:var(--parchment-dim); font-size:14px; margin-bottom:18px; }
+  .modal-contact-list{ margin-bottom:20px; }
+  .modal-contact-list .row{ font-size:13px; padding:9px 0; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; align-items:center; }
+  .modal-contact-list .row span:first-child{ color:var(--parchment-dim); }
+  .modal-contact-list .row a, .modal-contact-list .row b{ color:var(--parchment); font-size:12.5px; text-align:right; word-break:break-word; }
+  .modal-contact-list .row a{ text-decoration:none; color:var(--gold-300); }
+  .modal-note{ font-size:11.5px; color:var(--parchment-dim); line-height:1.6; margin-bottom:20px; opacity:0.8; }
+  .modal button{ width:100%; background:linear-gradient(135deg, var(--gold-300), var(--gold-600)); border:none; color:var(--ink-950); font-family:'Cinzel', serif; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; padding:12px 0; border-radius:9px; cursor:pointer; font-weight:600; }
+
+  /* ---------- CREDITS ---------- */
+  .credits{ margin-top:90px; }
+  .credits h2{ font-family:'Cinzel', serif; font-size:22px; text-align:center; color:var(--gold-300); letter-spacing:0.08em; margin-bottom:6px; }
+  .credits .lead{ text-align:center; font-family:'Cormorant Garamond', serif; font-style:italic; color:var(--parchment-dim); font-size:15px; max-width:640px; margin:0 auto 30px; line-height:1.6; }
+  .credits-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:24px; }
+  .credits-col h4{ font-family:'Cinzel', serif; font-size:13px; letter-spacing:0.1em; color:var(--gold-400); text-transform:uppercase; margin:0 0 12px; }
+  .credits-col ul{ list-style:none; padding:0; margin:0; font-size:12.5px; line-height:2; color:var(--parchment-dim); }
+  .credits-col a{ color:var(--parchment-dim); text-decoration:none; border-bottom:1px dotted var(--line); }
+  .credits-col a:hover{ color:var(--gold-300); border-color:var(--gold-600); }
+  .image-note{ margin-top:32px; text-align:center; font-size:12px; color:var(--parchment-dim); opacity:0.75; max-width:640px; margin-left:auto; margin-right:auto; line-height:1.7; }
+
+  footer{ text-align:center; margin-top:70px; padding-top:28px; border-top:1px solid var(--line); font-size:12px; color:var(--parchment-dim); line-height:1.8; }
+  footer .note{ max-width:680px; margin:0 auto; opacity:0.75; }
+
+  @media (max-width:640px){
+    .search-panel{ flex-direction:column; align-items:stretch; }
+    .region-tabs{ justify-content:center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <svg class="bagua" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="none" stroke="#e8c46a" stroke-width="0.6" opacity="0.5"/>
+      <circle cx="50" cy="50" r="36" fill="none" stroke="#e8c46a" stroke-width="0.6" opacity="0.35"/>
+      <circle cx="50" cy="50" r="14" fill="none" stroke="#e8c46a" stroke-width="0.6" opacity="0.6"/>
+      <path d="M50 2 A48 48 0 0 1 50 98 A24 24 0 0 1 50 50 A24 24 0 0 0 50 2Z" fill="#e8c46a" opacity="0.12"/>
+      <circle cx="50" cy="26" r="4" fill="#0b0d1f" stroke="#e8c46a" stroke-width="0.6"/>
+      <circle cx="50" cy="74" r="4" fill="#e8c46a" stroke="#0b0d1f" stroke-width="0.6"/>
+      <g stroke="#e8c46a" stroke-width="0.6" opacity="0.55">
+        <line x1="50" y1="2" x2="50" y2="98"/><line x1="2" y1="50" x2="98" y2="50"/>
+        <line x1="15" y1="15" x2="85" y2="85"/><line x1="85" y1="15" x2="15" y2="85"/>
+      </g>
+    </svg>
+    <div class="eyebrow">Est. wisdom of the eight trigrams</div>
+    <h1 class="title">The Celestial Registry</h1>
+    <p class="subtitle">A researched compendium of established Feng Shui practitioners in Singapore, Thailand &amp; Taiwan — compiled from public listings, media features and official practice pages.</p>
+  </header>
+
+  <div class="disclaimer">
+    <span class="glyph">☯</span>
+    <span><b>Independent research summary — not an endorsement or official directory.</b> Names, practices and contact details below are compiled from publicly published sources (listed in the Credits section). We have not independently verified current pricing, availability or accuracy with each practitioner, and none of the individuals listed have reviewed or endorsed this page. Star ratings are not used here, as no independently verified rating exists for most listings — look for the "Source" link on each card and confirm details directly before booking.</span>
+  </div>
+
+  <div class="search-panel">
+    <div class="search-input-group">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search by name, practice or specialty…">
+    </div>
+    <div class="region-tabs" id="regionTabs">
+      <button class="region-tab active" data-region="all">All Regions</button>
+      <button class="region-tab" data-region="Singapore">🇸🇬 Singapore</button>
+      <button class="region-tab" data-region="Thailand">🇹🇭 Thailand</button>
+      <button class="region-tab" data-region="Taiwan">🇹🇼 Taiwan</button>
+    </div>
+  </div>
+
+  <div id="results"></div>
+  <div class="empty-state" id="emptyState">No masters found under this constellation. Try another search or region.</div>
+
+  <section class="credits" id="credits">
+    <h2>Credits &amp; Sources</h2>
+    <p class="lead">Every profile above was compiled from the public sources listed here. Click through to verify current details directly.</p>
+    <div class="credits-grid">
+      <div class="credits-col">
+        <h4>🇸🇬 Singapore sources</h4>
+        <ul>
+          <li>• <a href="https://sethlui.com/best-fengshui-shop-guide-singapore/" target="_blank">SETHLUI.com — "13 best feng shui masters in Singapore" (2026)</a></li>
+          <li>• <a href="https://thehoneycombers.com/singapore/feng-shui-master-singapore/" target="_blank">The Honeycombers — Feng Shui masters guide</a></li>
+          <li>• <a href="https://thesingaporean.sg/feng-shui-masters-singapore/" target="_blank">The Singaporean — "7 Best Feng Shui Masters" (2025)</a></li>
+          <li>• <a href="https://www.thebestsingapore.com/services/top-most-famous-feng-shui-masters-in-singapore/" target="_blank">The Best Singapore — Top masters listicle</a></li>
+          <li>• <a href="https://www.facebook.com/WilliamChayFengShui/" target="_blank">Master William Chay — official Facebook business page</a></li>
+          <li>• Individual practice websites (Imperial Harvest, Tian Lu, 85 Metaphysics, KFCG, Adelina Pang, The Classical Fengshui Consultancy, GWF) — linked on each card</li>
+        </ul>
+      </div>
+      <div class="credits-col">
+        <h4>🇹🇭 Thailand sources</h4>
+        <ul>
+          <li>• <a href="https://www.siamhuangjui.com/" target="_blank">Siam Fengshui — official site of Dr. Anuparp Klanklin ("Ajarn Champ")</a></li>
+          <li>• <a href="https://www.avivaspirit.com/" target="_blank">Aviva Spirit — design-consultancy page crediting Ajarn Kriangkrai Boonthakanon</a></li>
+          <li>• <a href="https://thefaiththailand.com/en/pages/fengshuimasterlee" target="_blank">The Faith Thailand — Feng Shui Master Lee profile</a></li>
+          <li>• <a href="https://www.facebook.com/FSIThailand/" target="_blank">Feng Shui Institute of Thailand — Facebook page</a></li>
+          <li>• <a href="https://www.sanook.com/horoscope/4477/" target="_blank">Sanook.com — 2008 feature on Worathanat Atsakunkowit</a></li>
+        </ul>
+      </div>
+      <div class="credits-col">
+        <h4>🇹🇼 Taiwan sources</h4>
+        <ul>
+          <li>• <a href="https://zh.wikipedia.org/zh-tw/謝沅瑾" target="_blank">Wikipedia (zh) — Hsieh Yuan-Chin</a></li>
+          <li>• <a href="https://choozseo.com/blog/soul/teacher-xie-yuanjin-s-numerology-and-life-guidance/" target="_blank">ChoozSEO — Hsieh Yuan-Chin contact FAQ</a></li>
+          <li>• <a href="https://tell-you.com.tw/about.htm" target="_blank">Chen Kuan-Yu — official site</a></li>
+          <li>• <a href="https://zh.wikipedia.org/zh-tw/詹惟中" target="_blank">Wikipedia (zh) — Chan Wei-Chung</a></li>
+          <li>• <a href="https://www.facebook.com/imcwc/" target="_blank">Chan Wei-Chung — official Facebook page</a></li>
+          <li>• <a href="https://blog.udn.com/a127885/179063483" target="_blank">UDN Blog — Feng Yen-Chu (Kaohsiung) listing</a></li>
+          <li>• <a href="https://life.tw/?app=view&no=714440" target="_blank">LIFE生活網 — Taipei feng shui masters roundup (Hsu Jui-Tung)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="image-note">No photographs of any individual are used on this page. Avatars are initials-only illustrations generated for layout purposes — we do not display or claim rights to real photos of the practitioners listed, and this page is not affiliated with or endorsed by any of them.</p>
+  </section>
+
+  <footer>
+    <p><strong>THE CELESTIAL REGISTRY</strong> · Singapore · Bangkok · Taipei</p>
+    <p class="note">This is a research-based directory prototype. Contact details, pricing and social handles were accurate as of the sources cited above at time of research and may have changed — always confirm directly with the practitioner before booking or making payment.</p>
+  </footer>
+
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="glyph">☯</div>
+    <h3 id="modalName">Master Name</h3>
+    <p class="modal-practice" id="modalPractice">Practice name</p>
+    <div class="modal-contact-list" id="modalContacts"></div>
+    <p class="modal-note">Appointments are not booked through this page. Use the contact details above to reach the practitioner directly — this prototype does not transmit any request on your behalf.</p>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+const MASTERS = [
+  // ================= SINGAPORE =================
+  {
+    name:"Grand Master David Goh", country:"Singapore", practice:"Imperial Harvest",
+    specialty:"Imperial-lineage Feng Shui, Bazi consultations, consecrated Feng Shui treasures",
+    bio:"Third-generation Imperial Feng Shui master. Offers ongoing Bazi-based guidance and bespoke consecrated treasures matched to a client's destiny chart.",
+    price:"Complimentary intro Bazi consult; treasures/packages vary — enquire", priceVerified:false,
+    website:"https://www.imperialharvest.com/", fb:"https://www.facebook.com/imperialharvest/", ig:"https://www.instagram.com/imperialharvest/",
+    email:null, phone:"+65 9230 1640", address:"402 Orchard Rd, Delfi Orchard #02-07/08, Singapore 238876",
+    sourceLabel:"SETHLUI.com (2026)", sourceUrl:"https://sethlui.com/best-fengshui-shop-guide-singapore/", initials:"DG"
+  },
+  {
+    name:"Master Rayden Sim", country:"Singapore", practice:"Tian Lu Feng Shui",
+    specialty:"Residential & commercial audits, wedding date selection",
+    bio:"30+ years in the field, introduced to geomancy by his father. Runs tiered residential and commercial Feng Shui audits by appointment only.",
+    price:"4-room HDB audit ≈ S$1,088.91 (published rate)", priceVerified:true,
+    website:"https://tianlufengshui.com/", fb:"https://www.facebook.com/p/Tianlu-Geomancy-Pte-Ltd-100057488828569/", ig:null,
+    email:null, phone:"+65 9691 8811", address:"11 Woodlands Cl, #10-14, Singapore 737853",
+    sourceLabel:"SETHLUI.com (2026)", sourceUrl:"https://sethlui.com/best-fengshui-shop-guide-singapore/", initials:"RS"
+  },
+  {
+    name:"Master Daniel Ong", country:"Singapore", practice:"85 Metaphysics Consulting",
+    specialty:"Classical Feng Shui (Early/Later Heaven), Bazi, Yi Jing — no ornament sales",
+    bio:"Former corporate strategy professional turned Feng Shui consultant, known for advisory-only approach without selling feng shui products.",
+    price:"Contact for rates", priceVerified:false,
+    website:"https://www.85metaphysics.com/", fb:"https://www.facebook.com/profile.php?id=100094992225161", ig:"https://www.instagram.com/masterdanielong",
+    email:null, phone:"+65 9181 0139", address:"1 Scotts Rd, Shaw Centre #24-10, Singapore 228208",
+    sourceLabel:"SETHLUI.com (2026)", sourceUrl:"https://sethlui.com/best-fengshui-shop-guide-singapore/", initials:"DO"
+  },
+  {
+    name:"Master Kevin Foong", country:"Singapore", practice:"Kevin Foong Consulting Group",
+    specialty:"Bazi, Qi Men Dun Jia, corporate & wealth-planning strategy",
+    bio:"Structured, consultancy-driven approach without product sales; has advised business owners and multinational clients. Also runs Feng Shui/Bazi training programmes.",
+    price:"Contact for rates", priceVerified:false,
+    website:"https://www.kevinfoongcg.com/", fb:"https://www.facebook.com/kevinfoongfs", ig:"https://instagram.com/kevinfoongfs",
+    email:null, phone:"+65 8701 6888", address:"Marina Bay Financial Centre Tower 1, Lvl 11, Singapore 018981",
+    sourceLabel:"SETHLUI.com (2026)", sourceUrl:"https://sethlui.com/best-fengshui-shop-guide-singapore/", initials:"KF"
+  },
+  {
+    name:"Adelina Pang", country:"Singapore", practice:"Adelina Pang Fengshui Consultancy",
+    specialty:"Remote / off-site residential & commercial consultations",
+    bio:"Practicing since 1995; conducts consultations off-site using floor plans, photographs and compass readings submitted by the client.",
+    price:"Contact for rates", priceVerified:false,
+    website:"https://adelinapang.com/", fb:"https://www.facebook.com/adelina.pang", ig:"https://www.instagram.com/adelinapangfengshui/",
+    email:null, phone:"+65 6430 6766", address:"7 Temasek Blvd, Suntec Tower One #43-01A, Singapore 038987",
+    sourceLabel:"SETHLUI.com (2026)", sourceUrl:"https://sethlui.com/best-fengshui-shop-guide-singapore/", initials:"AP"
+  },
+  {
+    name:"Master Edwaard Liu", country:"Singapore", practice:"The Classical Fengshui Consultancy",
+    specialty:"Bazi fortune reading, geomancy — endorsed by the International Feng Shui Association",
+    bio:"Principal consultant known for Bazi-based personality and luck-cycle analysis, plus signature consecrated Feng Shui figurines.",
+    price:"Bazi consultation ≈ S$138 (published rate)", priceVerified:true,
+    website:"https://tcfengshui.com/", fb:"https://www.facebook.com/123Destiny/", ig:null,
+    email:"sales@tcfengshui.com", phone:"+65 9320 4100", address:"10 Ubi Crescent, Ubi Techpark, Lobby E, #07-86, Singapore 408564",
+    sourceLabel:"SETHLUI.com (2026)", sourceUrl:"https://sethlui.com/best-fengshui-shop-guide-singapore/", initials:"EL"
+  },
+  {
+    name:"Master William Chay (謝奇峰)", country:"Singapore", practice:"GWF Feng Shui Consultancy & Development",
+    specialty:"Xuan Kong Flying Stars, Bazi (including pets), corporate strategy",
+    bio:"Trained under several Feng Shui grandmasters across Asia; offers online consultations and corporate training in addition to residential/commercial audits.",
+    price:"Contact for rates", priceVerified:false,
+    website:"https://www.gwfconsultancy.com/", fb:"https://www.facebook.com/WilliamChayFengShui/", ig:null,
+    email:"admin@gwfconsultancy.com", phone:"+65 6779 7985", address:"7 Temasek Blvd, Suntec Tower One, Singapore 038987",
+    sourceLabel:"Official Facebook business page", sourceUrl:"https://www.facebook.com/WilliamChayFengShui/", initials:"WC"
+  },
+  {
+    name:"Master Ken Koh", country:"Singapore", practice:"House of Feng Shui",
+    specialty:"Classical Feng Shui, Zi Wei Dou Shu, destiny analysis, date selection",
+    bio:"In practice since 1997; audits have taken him to Kuala Lumpur, Bangkok, Hong Kong, Melbourne and London. Based in the CBD.",
+    price:"Contact for rates", priceVerified:false,
+    website:null, fb:null, ig:null,
+    email:null, phone:null, address:"Central Business District, Singapore",
+    sourceLabel:"The Honeycombers", sourceUrl:"https://thehoneycombers.com/singapore/feng-shui-master-singapore/", initials:"KK"
+  },
+  {
+    name:"Grand Master Adrian Lo", country:"Singapore", practice:"Ju Xuan Geomancy Consultancy",
+    specialty:"Technology-assisted geomancy and progressive analytic techniques",
+    bio:"20+ years of experience; blends newer analytical tools with classical geomancy for home and business consultations.",
+    price:"Contact for rates", priceVerified:false,
+    website:null, fb:null, ig:null,
+    email:null, phone:null, address:"Singapore",
+    sourceLabel:"The Best Singapore", sourceUrl:"https://www.thebestsingapore.com/services/top-most-famous-feng-shui-masters-in-singapore/", initials:"AL"
+  },
+  {
+    name:"Master Simon Tay", country:"Singapore", practice:"Master Tay Consulting",
+    specialty:"Traditional & contemporary geomancy",
+    bio:"30+ years of professional experience, recognised for blending traditional and contemporary Feng Shui methods.",
+    price:"Contact for rates", priceVerified:false,
+    website:null, fb:null, ig:null,
+    email:null, phone:null, address:"Singapore",
+    sourceLabel:"The Best Singapore", sourceUrl:"https://www.thebestsingapore.com/services/top-most-famous-feng-shui-masters-in-singapore/", initials:"ST"
+  },
+
+  // ================= THAILAND =================
+  {
+    name:"Dr. Anuparp Klanklin (\"Ajarn Champ\")", country:"Thailand", practice:"Siam Fengshui (สยามฮวงจุ้ย)",
+    specialty:"Imperial-lineage Feng Shui, ritual blessings, land/property analysis",
+    bio:"President of the Thailand Feng Shui Association. Widely covered in Thai press and TV for consultations to business leaders and public figures.",
+    price:"Contact for rates", priceVerified:false,
+    website:"https://www.siamhuangjui.com/", fb:"https://web.facebook.com/siamhuangjui", ig:null,
+    email:null, phone:"+66 90-908-8884", address:"Bangkok, Thailand",
+    sourceLabel:"siamhuangjui.com (official site)", sourceUrl:"https://www.siamhuangjui.com/", initials:"AK"
+  },
+  {
+    name:"Ajarn Kriangkrai Boonthakanon", country:"Thailand", practice:"Chairman, Bhumihorasart Club — design consultant to Aviva Spirit",
+    specialty:"Feng Shui for home shrines & altars (Tizhu/spirit houses)",
+    bio:"40+ years of practice; serves as design consultant for Aviva Spirit's modern shrine and altar products.",
+    price:"Contact for rates", priceVerified:false,
+    website:"https://www.avivaspirit.com/", fb:null, ig:null,
+    email:"avivaspirit@gmail.com", phone:"+66 81-448-4648", address:"Bangkok, Thailand (via Aviva Spirit showroom)",
+    sourceLabel:"avivaspirit.com", sourceUrl:"https://www.avivaspirit.com/", initials:"KB"
+  },
+  {
+    name:"Feng Shui Master Lee", country:"Thailand", practice:"The Faith Thailand",
+    specialty:"Meditation-integrated Feng Shui, energy alignment",
+    bio:"18+ years of meditation practice; blends architectural insight with energetic and spiritual alignment work for homes and individuals.",
+    price:"Contact for rates", priceVerified:false,
+    website:"https://thefaiththailand.com/en/pages/fengshuimasterlee", fb:null, ig:null,
+    email:"thefaiththailand888@gmail.com", phone:"+66 64-441-4289", address:"431/166 Lalin Greenville, Chalermprakiet Rama9 Soi89, Prawet, Bangkok 10250",
+    sourceLabel:"thefaiththailand.com", sourceUrl:"https://thefaiththailand.com/en/pages/fengshuimasterlee", initials:"FL"
+  },
+  {
+    name:"Master Mas", country:"Thailand", practice:"Feng Shui Institute of Thailand",
+    specialty:"Feng Shui education & professional certification",
+    bio:"Founded the Feng Shui Institute of Thailand to teach Chinese metaphysics; runs a dedicated Feng Shui academy.",
+    price:"Contact for rates", priceVerified:false,
+    website:null, fb:"https://www.facebook.com/FSIThailand/", ig:null,
+    email:null, phone:null, address:"Bangkok, Thailand",
+    sourceLabel:"Facebook — Feng Shui Institute of Thailand", sourceUrl:"https://www.facebook.com/FSIThailand/", initials:"MM"
+  },
+  {
+    name:"Ajarn Suphachai Wiwatanaprasert", country:"Thailand", practice:"\"Fengshui Balance\"",
+    specialty:"Shrine & Tizhu (altar) Feng Shui consulting",
+    bio:"Credited as originator of the modern-style Tizhu shrine design in Thailand (2012), consulted on by Aviva Spirit.",
+    price:"Contact for rates", priceVerified:false,
+    website:null, fb:null, ig:null,
+    email:null, phone:null, address:"Thailand",
+    sourceLabel:"avivaspirit.com (company history)", sourceUrl:"https://www.avivaspirit.com/", initials:"SW"
+  },
+  {
+    name:"Worathanat Atsakunkowit", country:"Thailand", practice:"Independent",
+    specialty:"Fortune-telling & Feng Shui (general practice)",
+    bio:"Profiled in a 2008 Matichon/Sanook feature as one of \"3 top Feng Shui masters in the world\"; no current public consultation contact found during this research.",
+    price:"Not publicly listed", priceVerified:false,
+    website:null, fb:null, ig:null,
+    email:null, phone:null, address:"Thailand",
+    sourceLabel:"Sanook.com (2008 feature)", sourceUrl:"https://www.sanook.com/horoscope/4477/", initials:"WA"
+  },
+
+  // ================= TAIWAN =================
+  {
+    name:"Hsieh Yuan-Chin (謝沅瑾)", country:"Taiwan", practice:"Hsieh Yuan-Chin Numerology & Feng Shui Research Center",
+    specialty:"Residential Feng Shui, naming, almanac publishing — TV's best-known Taiwanese Feng Shui figure",
+    bio:"Over 30 years in practice and 20+ years of TV appearances; first to bring professional Feng Shui to television audiences worldwide. Publishes annual Feng Shui and almanac books.",
+    price:"Varies by service (residential audits reportedly NT$ thousands–tens of thousands) — contact for exact quote", priceVerified:false,
+    website:null, fb:"https://www.facebook.com/hyjfrc/", ig:null,
+    email:null, phone:"+886 2-2756-9880", address:"Songlong Rd, Songshan District, Taipei",
+    sourceLabel:"Wikipedia (zh) + ChoozSEO contact FAQ", sourceUrl:"https://zh.wikipedia.org/zh-tw/謝沅瑾", initials:"HY"
+  },
+  {
+    name:"Chen Kuan-Yu (陳冠宇)", country:"Taiwan", practice:"Chen Kuan-Yu Feng Shui & Numerology",
+    specialty:"Xuan Kong / San Yuan school Feng Shui, annual forecasting",
+    bio:"Apprenticed into the Wuchang Zhangfu lineage in 1975; author of the long-running annual \"Feng Shui Bible\" and yearly almanac.",
+    price:"Contact for rates", priceVerified:false,
+    website:"https://tell-you.com.tw/", fb:null, ig:null,
+    email:"askmeall@ms68.hinet.net", phone:"+886 2-2772-3487", address:"Chenggong Rd Sec 2, Neihu District, Taipei",
+    sourceLabel:"Official site (tell-you.com.tw)", sourceUrl:"https://tell-you.com.tw/about.htm", initials:"CK"
+  },
+  {
+    name:"Chan Wei-Chung (詹惟中)", country:"Taiwan", practice:"Independent / TV personality",
+    specialty:"Zi Wei Dou Shu, Feng Shui, face reading",
+    bio:"Self-taught from age 17, now a long-running TV numerology and Feng Shui commentator with 40+ years studying Zi Wei Dou Shu; also a guest lecturer.",
+    price:"Contact for rates", priceVerified:false,
+    website:null, fb:"https://www.facebook.com/imcwc/", ig:null,
+    email:null, phone:"+886 2-3393-1788", address:"Taipei, Taiwan",
+    sourceLabel:"Wikipedia (zh) + official Facebook page", sourceUrl:"https://www.facebook.com/imcwc/", initials:"CW"
+  },
+  {
+    name:"Feng Yen-Chu (馮巖筑)", country:"Taiwan", practice:"Independent (Kaohsiung)",
+    specialty:"Residential/factory Feng Shui, naming, date selection — multilingual service",
+    bio:"Kaohsiung-based practitioner offering consultations in Mandarin, Taiwanese, Japanese and English; author of multiple published works.",
+    price:"Contact for rates", priceVerified:false,
+    website:null, fb:null, ig:null,
+    email:null, phone:"+886 7-786-1142", address:"561 Fengdong Rd, Fengshan District, Kaohsiung",
+    sourceLabel:"UDN Blog listing", sourceUrl:"https://blog.udn.com/a127885/179063483", initials:"FY"
+  },
+  {
+    name:"Hsu Jui-Tung (許瑞東)", country:"Taiwan", practice:"Chinese Geomancy Research Society",
+    specialty:"Academic Feng Shui, architectural philosophy",
+    bio:"Founding chairman of the Chinese Geomancy Research Society; lectures on Feng Shui (\"architectural philosophy\") at Tamkang University and has been consulted on court cases involving Feng Shui disputes.",
+    price:"Not publicly listed", priceVerified:false,
+    website:null, fb:null, ig:null,
+    email:null, phone:null, address:"Da'an District, Taipei",
+    sourceLabel:"LIFE生活網 roundup", sourceUrl:"https://life.tw/?app=view&no=714440", initials:"HJ"
+  },
+  {
+    name:"Lee Chui-Ming (李居明)", country:"Taiwan", practice:"Cross-market practice (Hong Kong / Taiwan)",
+    specialty:"Feng Shui theory, bestselling author, film producer",
+    bio:"Hong Kong-based master with a large Taiwanese readership; known for blending traditional Feng Shui theory with more contemporary, lifestyle-oriented writing.",
+    price:"Not publicly listed", priceVerified:false,
+    website:null, fb:null, ig:null,
+    email:null, phone:null, address:"Hong Kong / Taiwan",
+    sourceLabel:"golla.tw roundup", sourceUrl:"https://www.golla.tw/meng/台灣有名風水師.html", initials:"LC"
+  },
+];
+
+const COUNTRY_ORDER = ["Singapore","Thailand","Taiwan"];
+const COUNTRY_META = {
+  Singapore:{ flag:"🇸🇬", sub:"Ten practitioners cross-referenced across Singapore lifestyle & directory press" },
+  Thailand:{ flag:"🇹🇭", sub:"Public English-language contact details are sparser here — treat as a starting bench, not exhaustive" },
+  Taiwan:{ flag:"🇹🇼", sub:"Includes Taiwan's most televised Feng Shui figures alongside academic and regional practitioners" },
+};
+
+let activeRegion = "all";
+let query = "";
+
+function iconRow(m){
+  let html = '<div class="socials">';
+  html += m.website ? `<a href="${m.website}" target="_blank" rel="noopener">🌐 Website</a>` : `<span class="socials"></span>`;
+  html += m.fb ? `<a href="${m.fb}" target="_blank" rel="noopener">f Facebook</a>` : `<a class="disabled">f Facebook</a>`;
+  html += m.ig ? `<a href="${m.ig}" target="_blank" rel="noopener">◎ Instagram</a>` : `<a class="disabled">◎ Instagram</a>`;
+  html += '</div>';
+  return html;
+}
+
+function cardHTML(m){
+  const priceClass = m.priceVerified ? "price-note" : "price-note unverified";
+  return `
+    <div class="card" data-country="${m.country}" data-name="${m.name.toLowerCase()}" data-specialty="${m.specialty.toLowerCase()}" data-practice="${m.practice.toLowerCase()}">
+      <div class="card-top">
+        <div class="avatar">${m.initials}</div>
+        <div class="country-flag">${m.country}</div>
+      </div>
+      <h3>${m.name}</h3>
+      <p class="practice">${m.practice}</p>
+      <div class="specialty-row"><b>Specialty:</b> ${m.specialty}</div>
+      <p class="bio">${m.bio}</p>
+      <div class="${priceClass}">${m.priceVerified ? "✓ " : "~ "}${m.price}</div>
+      <div class="source-tag">Source: <a href="${m.sourceUrl}" target="_blank" rel="noopener">${m.sourceLabel}</a></div>
+      ${iconRow(m)}
+      <div class="contact-line ${m.email ? "" : "unlisted"}">✉ ${m.email ? `<b>${m.email}</b>` : "Email not publicly listed"}</div>
+      <div class="contact-line ${m.phone ? "" : "unlisted"}">☎ ${m.phone ? `<b>${m.phone}</b>` : "Phone not publicly listed"}</div>
+      <button class="book-btn ${(!m.website && !m.phone && !m.email) ? "dim" : ""}" onclick='openModal(${JSON.stringify(m).replace(/'/g, "&#39;")})'>Contact for Appointment</button>
+    </div>
+  `;
+}
+
+function render(){
+  const resultsEl = document.getElementById("results");
+  const emptyEl = document.getElementById("emptyState");
+  const q = query.trim().toLowerCase();
+
+  const filtered = MASTERS.filter(m=>{
+    const regionMatch = activeRegion === "all" || m.country === activeRegion;
+    const qMatch = !q || m.name.toLowerCase().includes(q) || m.specialty.toLowerCase().includes(q) || m.country.toLowerCase().includes(q) || m.practice.toLowerCase().includes(q);
+    return regionMatch && qMatch;
+  });
+
+  if(filtered.length === 0){
+    resultsEl.innerHTML = "";
+    emptyEl.style.display = "block";
+    return;
+  }
+  emptyEl.style.display = "none";
+
+  let html = "";
+  COUNTRY_ORDER.forEach(country=>{
+    const group = filtered.filter(m=>m.country===country);
+    if(group.length===0) return;
+    html += `
+      <section class="country-section">
+        <div class="country-heading">
+          <div class="rule"></div>
+          <h2>${COUNTRY_META[country].flag} ${country}</h2>
+          <div class="rule rev"></div>
+        </div>
+        <p class="country-sub">${COUNTRY_META[country].sub}</p>
+        <div class="grid">
+          ${group.map(cardHTML).join("")}
+        </div>
+      </section>
+    `;
+  });
+  resultsEl.innerHTML = html;
+}
+
+document.getElementById("searchInput").addEventListener("input", (e)=>{
+  query = e.target.value;
+  render();
+});
+
+document.getElementById("regionTabs").addEventListener("click",(e)=>{
+  const btn = e.target.closest(".region-tab");
+  if(!btn) return;
+  document.querySelectorAll(".region-tab").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  activeRegion = btn.dataset.region;
+  render();
+});
+
+function openModal(m){
+  document.getElementById("modalName").textContent = m.name;
+  document.getElementById("modalPractice").textContent = m.practice;
+  let rows = "";
+  rows += `<div class="row"><span>Website</span>${m.website ? `<a href="${m.website}" target="_blank">${m.website.replace('https://','')}</a>` : "<b>Not listed</b>"}</div>`;
+  rows += `<div class="row"><span>Phone</span>${m.phone ? `<a href="tel:${m.phone.replace(/\s/g,'')}">${m.phone}</a>` : "<b>Not listed</b>"}</div>`;
+  rows += `<div class="row"><span>Email</span>${m.email ? `<a href="mailto:${m.email}">${m.email}</a>` : "<b>Not listed</b>"}</div>`;
+  rows += `<div class="row"><span>Facebook</span>${m.fb ? `<a href="${m.fb}" target="_blank">Visit page</a>` : "<b>Not listed</b>"}</div>`;
+  rows += `<div class="row"><span>Address</span><b>${m.address || "Not listed"}</b></div>`;
+  document.getElementById("modalContacts").innerHTML = rows;
+  document.getElementById("modalOverlay").classList.add("open");
+}
+function closeModal(){ document.getElementById("modalOverlay").classList.remove("open"); }
+document.getElementById("modalOverlay").addEventListener("click",(e)=>{ if(e.target.id === "modalOverlay") closeModal(); });
+
+render();
+</script>
+</body>
+</html>
